@@ -35,7 +35,7 @@ SELECT * FROM users;
 UPDATE users SET name='Pius Updated' WHERE id=1;
 
 -- 5. Join (after creating orders table)
-SELECT users.name, orders.amount FROM users JOIN orders ON users.id = orders.user_id;
+SELECT * FROM users JOIN orders ON users.id = orders.user_id;
 
 -- 6. Reset
 CLEAR;
