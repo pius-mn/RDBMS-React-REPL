@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# PesaDB – Simple In-Memory RDBMS  
+**Pesapal Junior Developer Challenge '26 Submission**
 
-Currently, two official plugins are available:
+Lightweight in-memory relational database with SQL-like interface and React web REPL.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Core Features
 
-## React Compiler
+- DDL: `CREATE TABLE`, `DROP TABLE`, `CLEAR`
+- DML: `INSERT`, `SELECT *`, `UPDATE … WHERE`, `DELETE … WHERE`
+- Basic `INNER JOIN`
+- Primary key with uniqueness & fast lookup (Map index)
+- Basic type validation on insert
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Tech Stack
 
-## Expanding the ESLint configuration
+- TypeScript
+- React + Vite
+- Tailwind CSS
+- Pure JavaScript (no external DB libraries)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Quick Demo
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```sql
+-- 1. Create
+CREATE TABLE users (id:number, name:string) PK id;
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+-- 2. Insert
+INSERT INTO users VALUES (1,'Pius');
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+-- 3. Query
+SELECT * FROM users;
+
+-- 4. Update
+UPDATE users SET name='Pius Updated' WHERE id=1;
+
+-- 5. Join (after creating orders table)
+SELECT users.name, orders.amount FROM users JOIN orders ON users.id = orders.user_id;
+
+-- 6. Reset
+CLEAR;
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── util/
+│   ├── PesaDB.ts       # Core DB engine
+│   └── sqlExecutor.ts  # SQL parser
+├── components/
+│   └── GuidedDemo.tsx  # Interactive tutorial sidebar
+└── App.tsx             # Main REPL + results view
+```
+
+## Live Demo
+
+Interactive web interface with:
+- SQL editor (Ctrl/Cmd + Enter to run)
+- Real-time results table
+- Execution time display
+- Guided step-by-step demo buttons
+- Clear visual feedback
+
